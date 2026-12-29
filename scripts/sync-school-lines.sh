@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sync the "School Lines" static site from upstream into public/school-lines/.
-# Upstream: https://github.com/tiandklerk/school-systems  (its site/ folder is the app).
+# Upstream: https://github.com/tiandeklerk/school-systems  (its site/ folder is the app).
 #
 # Run this whenever the school-systems repo changes, then commit public/school-lines/:
 #   ./scripts/sync-school-lines.sh && git add public/school-lines && git commit -m "Sync School Lines"
@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REPO="tiandklerk/school-systems"   # private repo; cloned via gh (needs a valid gh login)
+REPO="tiandeklerk/school-systems"   # private repo; cloned via gh (needs a valid gh login)
 SRC=".school-systems-src"        # gitignored, throwaway clone of upstream
 DEST="public/school-lines"
 
