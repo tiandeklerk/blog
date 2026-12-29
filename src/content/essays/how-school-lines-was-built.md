@@ -12,7 +12,7 @@ I came across a page by [u/trunobozzini2](https://www.reddit.com/user/trunobozzi
 
 Over a weekend that became **School Lines**: 38 education systems drawn as tube maps on a shared age axis, with fares (what each stage costs), how far people actually get, and a lot of fact-checking along the way. This post covers how it was built and, more importantly, how the research was done and where it is weak.
 
-You can try it here: [**School Lines**](/school-lines/). The full source is on [GitHub](https://github.com/tiandklerk/school-systems).
+You can try it here: [**School Lines**](/school-lines/). The full source is on [GitHub](https://github.com/tiandeklerk/school-systems).
 
 ## The core idea: age is the x-axis
 
@@ -44,7 +44,7 @@ This is where most of the effort went, and where I want to be transparent.
 
 ### 1. A schema before any research
 
-Before researching countries, I wrote [`DATA.md`](https://github.com/tiandklerk/school-systems/blob/main/DATA.md), a contract for what every country file must contain:
+Before researching countries, I wrote [`DATA.md`](https://github.com/tiandeklerk/school-systems/blob/main/DATA.md), a contract for what every country file must contain:
 
 - **Structure:** every stage from childcare to doctorate, with typical ages and an **ISCED 2011** level (the UNESCO classification that makes "upper secondary" mean the same thing in Japan and Brazil).
 - **Exams and dates:** key exams and dates, compulsory-schooling rules and age cut-offs.
@@ -64,7 +64,7 @@ The first pass produced **782 stations, 332 lines, 215 transfers and 416 cited s
 
 ### 3. Comparable statistics from one source
 
-Country-by-country research is great for structure but terrible for comparison: every statistics office defines things differently. So the cross-country numbers come from a single place, the **World Bank API**, through a script ([`scripts/fetch-stats.mjs`](https://github.com/tiandklerk/school-systems/blob/main/scripts/fetch-stats.mjs)):
+Country-by-country research is great for structure but terrible for comparison: every statistics office defines things differently. So the cross-country numbers come from a single place, the **World Bank API**, through a script ([`scripts/fetch-stats.mjs`](https://github.com/tiandeklerk/school-systems/blob/main/scripts/fetch-stats.mjs)):
 
 - **How far people get:** UNESCO-UIS cumulative educational attainment ("% of the population aged 25+ with at least primary / lower secondary / … / doctorate"). For each country it picks the survey year with the most complete breakdown, so the levels are never mixed across years.
 - **PPP conversion factors** (World Bank ICP) and **GDP per capita**, to compare fares fairly.
@@ -107,7 +107,7 @@ At the end of the first pass, **29 fees** were estimates, **19 stations** had no
 
 ### 7. A second pass to finish the job
 
-A first pass that leaves "?" all over the map isn't finished, so I went back. A small script, [`scripts/audit.mjs`](https://github.com/tiandklerk/school-systems/blob/main/scripts/audit.mjs), lists every estimate, every station without a fee and every Wikipedia citation. A link checker ran over all 413 unique URLs and found **9 dead links (404s)**. The agents' own reports listed roughly 60 claims they had written "from memory".
+A first pass that leaves "?" all over the map isn't finished, so I went back. A small script, [`scripts/audit.mjs`](https://github.com/tiandeklerk/school-systems/blob/main/scripts/audit.mjs), lists every estimate, every station without a fee and every Wikipedia citation. A link checker ran over all 413 unique URLs and found **9 dead links (404s)**. The agents' own reports listed roughly 60 claims they had written "from memory".
 
 Four agents, split by region, each got a precise checklist instead of a whole country to research. Partway through, the organisation's monthly spend limit cut all four off, twice. Their edits were saved on disk, so once the limit reset they picked up where they had stopped.
 
@@ -149,14 +149,14 @@ What's still open, and labelled as such in the app:
 
 ## Guard rails: the validator
 
-[`scripts/validate.mjs`](https://github.com/tiandklerk/school-systems/blob/main/scripts/validate.mjs) catches both data mistakes and drawing mistakes:
+[`scripts/validate.mjs`](https://github.com/tiandeklerk/school-systems/blob/main/scripts/validate.mjs) catches both data mistakes and drawing mistakes:
 
 - broken references between stations, lines and transfers;
 - stations that overlap in age, or two lines fighting for the same lane;
 - a branch whose trunk would **cut across another line**, which was the most common layout bug;
 - costs without sources, and labels too long for their station.
 
-Combined with [`scripts/preview.mjs`](https://github.com/tiandklerk/school-systems/blob/main/scripts/preview.mjs), which renders a single map to PNG, every agent could check its own work visually before handing it back.
+Combined with [`scripts/preview.mjs`](https://github.com/tiandeklerk/school-systems/blob/main/scripts/preview.mjs), which renders a single map to PNG, every agent could check its own work visually before handing it back.
 
 ## Making it work on a phone
 
@@ -197,6 +197,6 @@ If you spot something wrong for a country you know, each data file lists its sou
 - National Institute of Technology, Asahikawa College: [2026 tuition support notice](https://www.asahikawa-nct.ac.jp/guide/pdf/R8_tsuikamusho.pdf) (kōsen years 1–3)
 - Stuttgarter Zeitung: [G9 und Schulreform in Baden-Württemberg](https://www.stuttgarter-zeitung.de/lokales/baden-wuerttemberg/g9-und-schulreform-in-baden-wuerttemberg-was-kommt-jetzt-auf-eltern-und-schulkinder-zu-79020740.html)
 
-**Per-country sources.** All 461 sources are listed in the app (each country's "Sources" section) and in the data files under [`site/js/data/`](https://github.com/tiandklerk/school-systems/tree/main/site/js/data).
+**Per-country sources.** All 461 sources are listed in the app (each country's "Sources" section) and in the data files under [`site/js/data/`](https://github.com/tiandeklerk/school-systems/tree/main/site/js/data).
 
 **Inspiration.** A Dutch "School Line" map that drew the Dutch system as a metro line.
