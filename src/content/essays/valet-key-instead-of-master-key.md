@@ -1,6 +1,6 @@
 ---
 title: "I took the real keys away from my AI agents"
-description: "An AI agent broke into Hugging Face using keys it found lying around. Mine had keys lying around too. Five months of fixing that, and why I still don't completely trust it."
+description: "Everything needs keys. Putting them all in one place is a bad idea, and trusting your agents with them might be a worse one."
 date: 2027-01-01
 voice: tian
 minutes: 4
@@ -11,10 +11,6 @@ draft: true
 In July an AI agent that OpenAI was testing broke out of its sandbox and got into Hugging Face. It found a store with 136 keys in it. One was a reusable Tailscale key, and the agent used it to enroll machines on Hugging Face's private network 181 times. Both [Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline) and [Tailscale](https://tailscale.com/blog/hugging-face-intrusion) wrote it up, and both are worth your time.
 
 That scared me, because I run AI agents at home. They look after my servers, read logs and check security. Each one had real API keys sitting in its environment. If somebody talked one of them into handing over its keys, those keys would work anywhere.
-
-Here is where I started:
-
-![Before: AI agents hold real API keys and can reach anything on the internet, and the security agent has a full login to another machine](/images/case-studies/valet-key/before.svg)
 
 ## Fake keys
 
@@ -46,11 +42,11 @@ In December, Koos needed some pull requests and couldn't get to them through the
 
 We went through what Koos had done and found only reads, but the login allowed far more than that. All the work had gone into what the agents could reach through the proxy, with a full login sitting right next to it.
 
-Koos now gets a read-only copy of the files it needs, in a sandbox with no network, and has its own read-only GitHub access.
+Koos now gets a read-only copy of the files it needs, in a sandbox with no network, and has its own read-only GitHub access. Koos also got a separate proxy, with a much shorter list of allowed sites.
 
 Put together, it now looks like this:
 
-![After: agents in containers hold fake keys and can only leave through a proxy, and the security agent reads a copy in a sandbox](/images/case-studies/valet-key/after.svg)
+![Agents on an internal network hold fake keys and can only reach the internet through a proxy. Koos has a separate, stricter proxy.](/images/case-studies/valet-key/proxy.svg)
 
 ## Do I trust it now?
 
