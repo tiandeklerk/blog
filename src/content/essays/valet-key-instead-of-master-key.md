@@ -30,7 +30,11 @@ curl --noproxy '*' https://example.com
 
 It worked, from every agent. The proxy was only a setting, and any program that ignored the setting went straight to the internet. The made-up keys were still made up, but for two months the list of allowed sites had only been a polite request.
 
-The fix was to put the agents on an internal Docker network with no route out, so the proxy is the only thing they can reach. A new agent now fails its setup check if it can get online directly.
+The fix was to put the agents on an internal Docker network with no route out, so the proxy is their only way to the web. A new agent now fails its setup check if it can get online directly.
+
+This is the whole setup, and how another agent joins it:
+
+![Any number of agent containers sit on an internal network with no route to the internet. Web traffic leaves only through iron-proxy. Small forwarders handle incoming calls and a few fixed SSH routes.](/images/case-studies/valet-key/proxy.svg)
 
 If you build something like this, run that command before you believe your own diagram.
 
@@ -42,11 +46,7 @@ In December, Koos needed some pull requests and couldn't get to them through the
 
 We went through what Koos had done and found only reads, but the login allowed far more than that. All the work had gone into what the agents could reach through the proxy, with a full login sitting right next to it.
 
-Koos now gets a read-only copy of the files it needs, in a sandbox with no network, and has its own read-only GitHub access. Koos also got a separate proxy, with a much shorter list of allowed sites.
-
-Put together, it now looks like this:
-
-![Agents on an internal network hold fake keys and can only reach the internet through a proxy. Koos has a separate, stricter proxy.](/images/case-studies/valet-key/proxy.svg)
+Koos now gets a read-only copy of the files it needs, in a sandbox with no network, and has its own read-only GitHub access.
 
 ## Do I trust it now?
 
